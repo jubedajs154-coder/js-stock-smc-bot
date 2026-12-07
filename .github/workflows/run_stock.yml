@@ -1,0 +1,37 @@
+name: JS StockPulse 360 Ultra-Pro
+
+on:
+  schedule:
+    # Monday se Friday, subah 8:30 AM se shaam 4:25 PM IST tak har 5 minute mein
+    - cron: '*/5 3-10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-stocks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Libraries
+        run: pip install pandas yfinance requests numpy pytz
+
+      - name: Run Stock Swing Bot
+        run: python stock_bot.py
+
+      - name: Save Signal History
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add sent_stock_signals.json || true
+          git commit -m "Update sent signals" || true
+          git push || true
+          
