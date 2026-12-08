@@ -1,9 +1,9 @@
-name: JS StockPulse 360 Ultra-Pro
+name: JS StockPulse 360 24x7 Swing
 
 on:
   schedule:
-    # Monday se Friday, subah 8:30 AM se shaam 4:25 PM IST tak har 5 minute mein
-    - cron: '*/5 3-10 * * 1-5'
+    # 24x7 Har 30 minute mein scan (Live market + Raat ko After-Market setups)
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - name: Install Libraries
         run: pip install pandas yfinance requests numpy pytz
 
-      - name: Run Stock Swing Bot
+      - name: Run 24x7 Stock Swing Bot
         run: python stock_bot.py
 
       - name: Save Signal History
@@ -34,4 +34,3 @@ jobs:
           git add sent_stock_signals.json || true
           git commit -m "Update sent signals" || true
           git push || true
-          
